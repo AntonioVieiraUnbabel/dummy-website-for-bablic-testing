@@ -1,0 +1,1015 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Casa do Bacalhau — Classic Portuguese Salt Cod Recipes</title>
+<meta name="description" content="Explore traditional Portuguese bacalhau (salt cod) recipes—detailed ingredients, step-by-step methods, tips, and history. Responsive, accessible, and modern single-file site." />
+<link rel="canonical" href="https://example.com/index.html" />
+<!-- Open Graph / Twitter -->
+<meta property="og:title" content="Casa do Bacalhau — Classic Portuguese Salt Cod Recipes" />
+<meta property="og:description" content="Traditional bacalhau recipes: Bacalhau à Brás, Gomes de Sá, Bacalhau com Natas and more — with tips, desalting guide and glossary." />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Casa do Bacalhau — Classic Portuguese Salt Cod Recipes" />
+<meta name="twitter:description" content="Traditional bacalhau recipes with practical tips and history." />
+
+<!-- JSON-LD Recipe structured data (three examples) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org/",
+  "@graph": [
+    {
+      "@type": "Recipe",
+      "name": "Bacalhau à Brás",
+      "author": "Casa do Bacalhau",
+      "datePublished": "2025-09-04",
+      "recipeYield": "4 servings",
+      "prepTime": "PT20M",
+      "cookTime": "PT20M",
+      "description": "Shredded salted cod with matchstick potatoes, onions, eggs and parsley — a Lisbon classic.",
+      "recipeIngredient": ["500g dessalted bacalhau, shredded","400g potatoes, julienned and fried","1 large onion, thinly sliced","4 eggs","olive oil","parsley","black pepper"],
+      "recipeInstructions": [
+        {"@type":"HowToStep","text":"Sauté onion until soft."},
+        {"@type":"HowToStep","text":"Add shredded bacalhau and warm through."},
+        {"@type":"HowToStep","text":"Fold in fried matchstick potatoes."},
+        {"@type":"HowToStep","text":"Add beaten eggs, stirring until just set."},
+        {"@type":"HowToStep","text":"Garnish with parsley and serve."}
+      ]
+    },
+    {
+      "@type": "Recipe",
+      "name": "Bacalhau com Natas",
+      "author": "Casa do Bacalhau",
+      "datePublished": "2025-09-04",
+      "recipeYield": "6 servings",
+      "prepTime": "PT20M",
+      "cookTime": "PT35M",
+      "description": "Creamy, baked cod casserole enriched with potatoes and cream.",
+      "recipeIngredient": ["700g dessalted cod, flaked","500g potatoes, thinly sliced","1 onion","200ml heavy cream","100ml milk","olive oil","grated nutmeg"],
+      "recipeInstructions": [
+        {"@type":"HowToStep","text":"Layer potatoes, cod and sautéed onions in a baking dish."},
+        {"@type":"HowToStep","text":"Mix cream and milk; pour over."},
+        {"@type":"HowToStep","text":"Bake until golden and bubbling."}
+      ]
+    },
+    {
+      "@type": "Recipe",
+      "name": "Bolinhos de Bacalhau (Pastéis)",
+      "author": "Casa do Bacalhau",
+      "datePublished": "2025-09-04",
+      "recipeYield": "20 fritters",
+      "prepTime": "PT30M",
+      "cookTime": "PT10M",
+      "description": "Crisp-on-the-outside, pillowy-on-the-inside cod fritters—great snack or appetizer.",
+      "recipeIngredient": ["400g dessalted bacalhau, flaked","500g mashed potato","2 eggs","2 garlic cloves, minced","parsley","salt (sparingly)","pepper","oil for frying"],
+      "recipeInstructions": [
+        {"@type":"HowToStep","text":"Combine mashed potato, bacalhau, eggs, garlic and parsley into a firm mixture."},
+        {"@type":"HowToStep","text":"Shape and fry until golden."}
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   Styles — Single-file CSS
+   Sections: Utilities, Variables, Typography, Layout, Components
+   ============================================================ */
+
+/* Utilities */
+:root{
+  /* / Colors / */
+  --bg: #ffffff;
+  --surface: #fbfbfc;
+  --text: #0b1220;
+  --muted: #5b6470;
+  --primary: #b22222; /* warm Portuguese red */
+  --accent: #0a7a49; /* green accent (azeite) */
+  --glass: rgba(11,18,32,0.04);
+
+  /* / Spacing / */
+  --space-xs: 6px;
+  --space-sm: 12px;
+  --space-md: 20px;
+  --space-lg: 32px;
+  --space-xl: 48px;
+
+  /* / Radii / */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+
+  /* / Misc / */
+  --card-height: 320px;
+  --easing: cubic-bezier(.2,.9,.3,1);
+  --focus-ring: 3px;
+  --max-width: 1100px;
+  color-scheme: light dark;
+}
+
+/* Dark theme overrides */
+:root[data-theme="dark"]{
+  --bg: #071019;
+  --surface: #071824;
+  --text: #e6eef2;
+  --muted: #9fb0b8;
+  --primary: #ff6b6b;
+  --accent: #53d08a;
+  --glass: rgba(255,255,255,0.03);
+}
+
+/* Base layout */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:linear-gradient(180deg,var(--bg),var(--surface));
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  font-size:16px;
+  scroll-behavior:smooth;
+}
+
+/* Utility small text */
+.small{font-size:0.9rem;color:var(--muted)}
+
+/* Skip link */
+.skip-to-content{
+  position:absolute;
+  left:12px;
+  top:12px;
+  padding:8px 12px;
+  background:var(--primary);
+  color:white;
+  border-radius:6px;
+  transform:translateY(-120%);
+  transition:transform .18s var(--easing);
+  z-index:1000;
+}
+.skip-to-content:focus{transform:translateY(0);outline:none}
+
+/* Container */
+.container{
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:var(--space-lg) var(--space-sm);
+}
+
+/* Typography */
+h1{font-size:clamp(1.6rem,3.6vw,2.4rem);margin:0 0 .2rem;letter-spacing:-0.01em}
+h2{font-size:1.125rem;margin:0 0 .5rem}
+p.lead{font-size:1rem;color:var(--muted);margin:0 0 var(--space-md)}
+
+/* Header / Hero */
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--space-md);
+  padding:var(--space-md) 0;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.logo{
+  width:56px;height:56px;display:inline-grid;place-items:center;border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),var(--accent));
+  box-shadow:0 6px 18px var(--glass);
+  color:white;font-weight:700;font-size:1.05rem;
+}
+
+/* Hero */
+.hero{
+  display:grid;
+  gap:var(--space-md);
+  align-items:center;
+  padding:var(--space-md) 0 var(--space-lg);
+}
+.hero-meta{display:flex;gap:12px;align-items:center}
+.cta{
+  background:var(--primary);
+  color:white;
+  border:none;
+  padding:12px 18px;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+  transition:transform .12s var(--easing), box-shadow .12s var(--easing);
+}
+.cta:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.12)}
+.secondary{
+  background:transparent;border:1px solid var(--glass);padding:10px 14px;border-radius:10px;cursor:pointer
+}
+
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:10px;margin:var(--space-md) 0}
+.search{
+  flex:1 1 220px;
+  min-width:180px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:var(--surface);
+  padding:10px;
+  border-radius:12px;
+  border:1px solid var(--glass);
+}
+.search input{
+  border:0;background:transparent;outline:none;font-size:0.95rem;width:100%;
+}
+
+/* Filters panel */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filter-select, .filter-range{
+  background:var(--surface);padding:8px;border-radius:10px;border:1px solid var(--glass);
+}
+
+/* Grid of recipe cards */
+.grid{
+  display:grid;
+  grid-template-columns: repeat(1,1fr);
+  gap:18px;
+}
+@media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+
+/* Card */
+.card{
+  background:linear-gradient(180deg,transparent,transparent),var(--surface);
+  border-radius:var(--radius-md);
+  padding:14px;
+  height:var(--card-height);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  box-shadow:0 6px 22px rgba(2,6,23,0.04);
+  transition:transform .18s var(--easing), box-shadow .18s var(--easing);
+  overflow:hidden;
+}
+.card:focus-within, .card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(2,6,23,0.08)}
+.thumb{
+  height:120px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.02));
+}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Card body */
+.meta{display:flex;justify-content:space-between;align-items:center}
+.title{font-weight:700}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:0.8rem;padding:4px 8px;border-radius:999px;background:var(--glass);color:var(--muted)}
+
+/* Card footer / actions */
+.card-footer{margin-top:auto;display:flex;gap:8px;align-items:center;justify-content:space-between}
+
+/* Modal (hidden by default) */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.55);display:none;align-items:center;justify-content:center;z-index:1200;padding:24px}
+.modal{background:var(--bg);max-width:900px;width:100%;border-radius:16px;padding:18px;box-shadow:0 30px 100px rgba(2,6,23,0.6);max-height:92vh;overflow:auto;border:1px solid var(--glass)}
+.modal-header{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.modal-body{margin-top:12px;display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:800px){.modal-body{grid-template-columns:1fr 340px}}
+.kv{display:flex;flex-direction:column;gap:4px}
+.kv-row{display:flex;gap:6px;flex-wrap:wrap}
+.close-btn{background:transparent;border:0;color:var(--muted);cursor:pointer;padding:8px;border-radius:8px}
+.focus-trap{outline:none}
+
+/* Lists */
+ul,ol{margin:0;padding-left:1.15rem}
+.steps ol{counter-reset:step}
+.steps ol li{margin:8px 0;padding-left:10px}
+
+/* Footer */
+footer{padding:var(--space-lg) 0;border-top:1px solid var(--glass);margin-top:var(--space-lg)}
+.footer-grid{display:flex;flex-direction:column;gap:12px}
+@media(min-width:700px){.footer-grid{flex-direction:row;justify-content:space-between}}
+
+/* Focus styles */
+:focus{outline:none}
+button:focus, a:focus, input:focus{box-shadow:0 0 0 var(--focus-ring) rgba(10,122,73,0.12);border-radius:8px}
+[role="dialog"] :focus{box-shadow:0 0 0 var(--focus-ring) rgba(11,34,68,0.18)}
+
+/* Small interactions */
+.pulse{transition:transform .18s var(--easing)}
+.pulse:hover{transform:scale(1.02)}
+
+/* Accessibility helpers */
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+/* End styles */
+</style>
+</head>
+<body>
+<a class="skip-to-content" href="#main">Skip to content</a>
+
+<header class="container header" role="banner">
+  <a class="brand" href="#" aria-label="Casa do Bacalhau home">
+    <div class="logo" aria-hidden="true">
+      <!-- small inline SVG icon -->
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <rect width="24" height="24" rx="6" fill="white" opacity="0.06"/>
+        <path d="M3 12c0 4 6 8 9 8s9-4 9-8-6-7-9-7S3 8 3 12z" fill="white" opacity="0.9"/>
+        <circle cx="11" cy="11" r="1.5" fill="#b22222"/>
+      </svg>
+    </div>
+    <div>
+      <div style="font-weight:700">Casa do Bacalhau</div>
+      <div class="small">Traditional Portuguese salt cod recipes</div>
+    </div>
+  </a>
+
+  <div style="display:flex;gap:10px;align-items:center">
+    <button id="theme-toggle" class="secondary" aria-pressed="false" title="Toggle light and dark theme">🌗 Theme</button>
+    <a class="small" href="#learn" style="text-decoration:none;color:var(--muted)">Learn</a>
+  </div>
+</header>
+
+<main id="main" class="container" role="main" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <h1 id="hero-title">Casa do Bacalhau</h1>
+      <p class="lead">A curated collection of classic Portuguese bacalhau (salt cod) recipes — step-by-step, kitchen-tested, and rooted in tradition.</p>
+      <div class="hero-meta">
+        <button class="cta" id="browse-btn">Browse Recipes</button>
+        <button class="secondary" onclick="document.getElementById('learn').scrollIntoView({behavior:'smooth'})">Read history</button>
+      </div>
+    </div>
+
+    <div aria-hidden="true">
+      <!-- Decorative fish illustration -->
+      <svg width="220" height="140" viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#b22222"/><stop offset="1" stop-color="#0a7a49"/></linearGradient></defs>
+        <g transform="translate(10,10)" stroke="none" fill="url(#g)">
+          <path d="M30 70c20-36 80-44 120-18 10 6 23 24 20 36-3 14-18 24-28 28-30 12-86 9-112-46z" opacity="0.95"/>
+          <circle cx="150" cy="70" r="6" fill="#fff" opacity="0.9"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <!-- Controls -->
+  <section aria-label="Search and Filters" class="controls" id="controls">
+    <div class="search" role="search" aria-label="Search recipes">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="2" fill="none"></circle></svg>
+      <input id="search" type="search" placeholder="Search recipes, ingredients, tags..." aria-label="Search recipes" />
+    </div>
+
+    <div class="filters" role="region" aria-label="Recipe filters">
+      <select id="technique" class="filter-select" aria-label="Filter by technique">
+        <option value="">Technique: any</option>
+        <option value="baked">Baked</option>
+        <option value="fried">Fried</option>
+        <option value="stew">Stew</option>
+        <option value="grilled">Grilled</option>
+      </select>
+
+      <select id="difficulty" class="filter-select" aria-label="Filter by difficulty">
+        <option value="">Difficulty: any</option>
+        <option value="easy">Easy</option>
+        <option value="medium">Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+
+      <select id="time" class="filter-select" aria-label="Filter by total time">
+        <option value="">Total time: any</option>
+        <option value="30">≤ 30 min</option>
+        <option value="60">≤ 60 min</option>
+        <option value="120">≤ 120 min</option>
+      </select>
+
+      <select id="tag" class="filter-select" aria-label="Filter by tag">
+        <option value="">Tags: any</option>
+        <option value="holiday">Holiday</option>
+        <option value="everyday">Everyday</option>
+        <option value="kid-friendly">Kid-friendly</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Recipe Gallery -->
+  <section aria-label="Recipe gallery">
+    <div id="grid" class="grid" role="list" aria-live="polite"></div>
+  </section>
+
+  <!-- Learn section -->
+  <section id="learn" class="container" style="margin-top:var(--space-lg)">
+    <h2>Learn: Bacalhau in Portugal</h2>
+    <p class="small">Bacalhau (salted, dried cod) arrived in Iberian kitchens centuries ago and became a culinary staple in Portugal due to its long shelf life and versatility. Recipes vary regionally — from Lagos to Porto — and feature techniques like frying, baking, stewing and grilling.</p>
+
+    <div style="display:grid;gap:14px;margin-top:16px">
+      <article>
+        <h3 style="margin:0 0 6px">Desalting guide (How to soak bacalhau)</h3>
+        <ol>
+          <li>Rinse the fish to remove surface salt.</li>
+          <li>Submerge in cold water for 24–48 hours in the fridge, changing water 2–3 times depending on thickness.</li>
+          <li>For quicker meals, break into thinner pieces and soak 12–18 hours, changing water frequently.</li>
+          <li>Always taste a small flake to ensure salt level is to your preference before cooking.</li>
+        </ol>
+      </article>
+
+      <article>
+        <h3 style="margin:0 0 6px">Mini glossary</h3>
+        <dl>
+          <dt><strong>Azeite</strong></dt><dd class="small">Olive oil — central to Portuguese cooking.</dd>
+          <dt><strong>Coentros</strong></dt><dd class="small">Cilantro / coriander leaves.</dd>
+          <dt><strong>Cebolada</strong></dt><dd class="small">Slow-cooked onion base, often used with bacalhau.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer role="contentinfo">
+    <div class="container footer-grid">
+      <div>
+        <strong>Casa do Bacalhau</strong>
+        <div class="small">Recipes are for educational use — adapt seasoning and desalting to taste.</div>
+      </div>
+      <div class="small" style="text-align:right">
+        <div>Credits: Traditional Portuguese recipes • Built as a single-file demo</div>
+        <div style="margin-top:6px">
+          <a href="#" class="small" style="text-decoration:none;color:var(--muted);margin-right:8px">Twitter</a>
+          <a href="#" class="small" style="text-decoration:none;color:var(--muted);margin-right:8px">Instagram</a>
+          <a href="#" class="small" style="text-decoration:none;color:var(--muted)">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<!-- Modal template -->
+<div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+  <div id="modal" class="modal" role="document" tabindex="-1" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <div>
+        <h2 id="modal-title" style="margin:0">Recipe</h2>
+        <div id="modal-origin" class="small" style="margin-top:6px"></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button id="modal-close" class="close-btn" aria-label="Close recipe (Esc)">✕</button>
+      </div>
+    </div>
+
+    <div class="modal-body" id="modal-body">
+      <div>
+        <p id="modal-desc" class="small"></p>
+
+        <h3 style="margin-top:8px">Ingredients</h3>
+        <ul id="modal-ingredients"></ul>
+
+        <h3 style="margin-top:8px">Steps</h3>
+        <div class="steps">
+          <ol id="modal-steps"></ol>
+        </div>
+      </div>
+
+      <aside style="background:var(--surface);padding:12px;border-radius:12px">
+        <div class="kv"><strong>Details</strong>
+          <div class="kv-row small" id="modal-details"></div>
+        </div>
+
+        <div style="margin-top:12px">
+          <strong>Tips</strong>
+          <ul id="modal-tips" class="small"></ul>
+        </div>
+
+        <div style="margin-top:12px" id="modal-nutrition" class="small"></div>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<script defer>
+/* ============================================================
+   JavaScript — Data, Search/Filters, Modal, Accessibility
+   Author: Single-file implementation
+   ============================================================ */
+
+(() => {
+  'use strict';
+
+  /* -----------------------------
+     Data: recipes array (10-12)
+     ----------------------------- */
+  const recipes = [
+    {
+      id: 'bras',
+      name: 'Bacalhau à Brás',
+      origin: 'Lisbon region',
+      description: 'Shredded cod with matchstick potatoes, onions and scrambled eggs — salty, smoky and fluffy.',
+      technique: 'fried',
+      difficulty: 'medium',
+      totalTime: 40,
+      prepTime: 20,
+      cookTime: 20,
+      servings: 4,
+      tags: ['everyday'],
+      ingredients: [
+        '500g dessalted bacalhau, flaked',
+        '400g potatoes, cut into matchsticks and fried or oven-roasted',
+        '1 large onion, thinly sliced',
+        '4 eggs, beaten',
+        'Olive oil, parsley, black pepper'
+      ],
+      steps: [
+        'Warm a generous glug of olive oil and sauté onions until translucent.',
+        'Add shredded bacalhau and warm through for 2–3 minutes.',
+        'Fold in the fried matchstick potatoes.',
+        'Turn heat down and add beaten eggs, stirring gently until eggs are just set.',
+        'Season with black pepper, finish with chopped parsley and serve immediately.'
+      ],
+      tips: ['Use waxy potatoes for crisp matchsticks', 'Avoid overcooking the eggs — they should be creamy'],
+      nutrition: {calories: 520}
+    },
+    {
+      id: 'gomes',
+      name: 'Bacalhau à Gomes de Sá',
+      origin: 'Porto',
+      description: 'Baked cod with potatoes, onions, black olives and plenty of olive oil—comforting and elegant.',
+      technique: 'baked',
+      difficulty: 'medium',
+      totalTime: 80,
+      prepTime: 30,
+      cookTime: 50,
+      servings: 4,
+      tags: ['holiday','everyday'],
+      ingredients: [
+        '600g dessalted cod',
+        '600g potatoes, sliced and parboiled',
+        '2 large onions, sliced',
+        'Olives, parsley, olive oil, black pepper'
+      ],
+      steps: [
+        'Layer potatoes, flaked cod and sautéed onions in an oiled baking dish.',
+        'Drizzle generously with olive oil and bake until bubbling and golden.',
+        'Garnish with olives and parsley before serving.'
+      ],
+      tips: ['Use good extra virgin olive oil', 'Parboil potatoes so they finish soft in the oven'],
+      nutrition: {calories: 620}
+    },
+    {
+      id: 'natas',
+      name: 'Bacalhau com Natas',
+      origin: 'Unknown (modern classic)',
+      description: 'Creamy casserole of cod, potatoes and cream — indulgent and rich.',
+      technique: 'baked',
+      difficulty: 'medium',
+      totalTime: 60,
+      prepTime: 20,
+      cookTime: 40,
+      servings: 6,
+      tags: ['holiday'],
+      ingredients: [
+        '700g dessalted cod, flaked',
+        '500g potatoes, thinly sliced',
+        '1 onion, sliced',
+        '200ml heavy cream, 100ml milk',
+        'Butter, nutmeg, pepper'
+      ],
+      steps: [
+        'Layer thin potatoes, flaked cod and onions in a casserole.',
+        'Mix cream and milk with a pinch of nutmeg; pour over layers.',
+        'Bake until golden and set.'
+      ],
+      tips: ['Thin potato slices help even cooking', 'Lightly mash some potatoes for creamier texture'],
+      nutrition: {calories: 780}
+    },
+    {
+      id: 'lagareiro',
+      name: 'Bacalhau à Lagareiro',
+      origin: 'Trás-os-Montes / traditional',
+      description: 'Whole roasted cod with lots of olive oil, garlic and baked potatoes — rustic and flavorful.',
+      technique: 'grilled',
+      difficulty: 'medium',
+      totalTime: 75,
+      prepTime: 15,
+      cookTime: 60,
+      servings: 4,
+      tags: ['holiday'],
+      ingredients: ['Whole bacalhau pieces','small potatoes','lots of olive oil','garlic','coentros (optional)'],
+      steps: [
+        'Roast potatoes until tender.',
+        'Roast the cod with garlic and generous olive oil until flaky.',
+        'Serve drizzled with more olive oil and chopped herbs.'
+      ],
+      tips: ['Don’t skimp on the olive oil — it’s the signature', 'Serve piping hot'],
+      nutrition: {calories: 520}
+    },
+    {
+      id: 'pataniscas',
+      name: 'Pataniscas de Bacalhau',
+      origin: 'Lisbon street food',
+      description: 'Crisp, golden shredded cod fritters — great as snack or starter.',
+      technique: 'fried',
+      difficulty: 'easy',
+      totalTime: 45,
+      prepTime: 25,
+      cookTime: 20,
+      servings: 6,
+      tags: ['everyday','kid-friendly'],
+      ingredients: [
+        '400g dessalted bacalhau, shredded',
+        '200g flour, 2 eggs',
+        'water, garlic, parsley, oil for frying'
+      ],
+      steps: [
+        'Mix shredded cod with flour, eggs, water, garlic, and parsley to form a batter.',
+        'Spoon into hot oil and fry until golden.',
+        'Drain on paper and serve warm.'
+      ],
+      tips: ['Oil should be hot (170–180°C) for crisp exterior', 'Serve with lemon wedges'],
+      nutrition: {calories: 340}
+    },
+    {
+      id: 'bolinhos',
+      name: 'Bolinhos / Pastéis de Bacalhau',
+      origin: 'All Portugal',
+      description: 'Potato-and-cod fritters — crispy outside, soft inside; a beloved classic.',
+      technique: 'fried',
+      difficulty: 'easy',
+      totalTime: 40,
+      prepTime: 30,
+      cookTime: 10,
+      servings: 4,
+      tags: ['everyday','kid-friendly'],
+      ingredients: [
+        '400g dessalted cod',
+        '500g mashed potato',
+        '2 eggs, garlic, parsley, oil'
+      ],
+      steps: [
+        'Combine mashed potato, flaked cod, eggs, garlic and parsley.',
+        'Shape into balls and deep fry until golden brown.'
+      ],
+      tips: ['Use cooled, dry mashed potato for better texture', 'Do not overwork the mixture'],
+      nutrition: {calories: 300}
+    },
+    {
+      id: 'cozido',
+      name: 'Bacalhau cozido com legumes',
+      origin: 'Northern Portugal',
+      description: 'Gently poached cod served with potatoes, eggs and seasonal vegetables.',
+      technique: 'stew',
+      difficulty: 'easy',
+      totalTime: 35,
+      prepTime: 10,
+      cookTime: 25,
+      servings: 4,
+      tags: ['everyday'],
+      ingredients: ['Bacalhau fillets','potatoes','carrots','eggs','greens','olive oil'],
+      steps: [
+        'Poach cod in simmering water briefly until flaky.',
+        'Serve with boiled potatoes, carrots and hard-boiled eggs.'
+      ],
+      tips: ['Do not overcook the cod — it flakes easily', 'Finish with olive oil and black pepper'],
+      nutrition: {calories: 420}
+    },
+    {
+      id: 'com-broa',
+      name: 'Bacalhau com Broa',
+      origin: 'Minho',
+      description: 'Baked cod topped with corn-bread crust (broa) and herbs — rustic and textured.',
+      technique: 'baked',
+      difficulty: 'medium',
+      totalTime: 60,
+      prepTime: 20,
+      cookTime: 40,
+      servings: 4,
+      tags: ['holiday'],
+      ingredients: ['Bacalhau','broa (corn bread) crumbs','garlic','olive oil','parsley'],
+      steps: [
+        'Top cod with seasoned broa crumbs and bake until crusty.',
+        'Serve with a drizzle of olive oil.'
+      ],
+      tips: ['Broa adds pleasant sweetness', 'Ensure crumbs are moist enough to bind']
+    },
+    {
+      id: 'açorda',
+      name: 'Açorda de Bacalhau',
+      origin: 'Alentejo',
+      description: 'Bread-and-broth mash enriched with garlic, cilantro and shredded cod — simple, hearty.',
+      technique: 'stew',
+      difficulty: 'easy',
+      totalTime: 40,
+      prepTime: 10,
+      cookTime: 30,
+      servings: 4,
+      tags: ['everyday'],
+      ingredients: ['Stale bread','garlic','cilantro','olive oil','shredded bacalhau','eggs (optional)'],
+      steps: [
+        'Make a fragrant garlic-cilantro broth.',
+        'Soak bread and fold in shredded cod, finishing with olive oil and a poached egg if desired.'
+      ],
+      tips: ['Use sturdy bread to avoid mush', 'Taste for salt after desalting the fish']
+    },
+    {
+      id: 'ensopado',
+      name: 'Ensopado de Bacalhau',
+      origin: 'Coastal Portugal',
+      description: 'Slow-simmered cod stew with tomatoes and peppers — warming and rich.',
+      technique: 'stew',
+      difficulty: 'medium',
+      totalTime: 80,
+      prepTime: 20,
+      cookTime: 60,
+      servings: 6,
+      tags: ['holiday'],
+      ingredients: ['Bacalhau chunks','tomato','onion','peppers','potatoes','olive oil'],
+      steps: [
+        'Sauté base of onion, garlic and peppers.',
+        'Add tomatoes and simmer, then fold in cod and potatoes until cooked through.'
+      ],
+      tips: ['Simmer gently to keep cod tender']
+    },
+    {
+      id: 'escondidinho',
+      name: 'Escondidinho de Bacalhau',
+      origin: 'Modern Portuguese-Brazilian fusion',
+      description: 'Layered cod pie with mashed potato topping — comfort food with a golden crust.',
+      technique: 'baked',
+      difficulty: 'medium',
+      totalTime: 70,
+      prepTime: 30,
+      cookTime: 40,
+      servings: 6,
+      tags: ['everyday'],
+      ingredients: ['Shredded cod','mashed potato','onion','butter','cheese (optional)'],
+      steps: [
+        'Spread seasoned shredded cod, top with mashed potato and bake until browned.',
+        'Serve hot and cut into portions.'
+      ],
+      tips: ['Grate a little cheese on top for extra color']
+    }
+  ];
+
+  /* -----------------------------
+     DOM helpers & initial rendering
+     ----------------------------- */
+  const grid = document.getElementById('grid');
+  const searchInput = document.getElementById('search');
+  const techniqueSelect = document.getElementById('technique');
+  const difficultySelect = document.getElementById('difficulty');
+  const timeSelect = document.getElementById('time');
+  const tagSelect = document.getElementById('tag');
+  const browseBtn = document.getElementById('browse-btn');
+
+  // Build simple SVG data-URI thumbnails (placeholder)
+  function makeThumbSVG(title, id) {
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='600' height='320' viewBox='0 0 600 320'>
+      <rect width='100%' height='100%' rx='14' fill='rgba(0,0,0,0.02)'/>
+      <text x='50%' y='52%' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='32' fill='#444'>${escapeHtml(title)}</text>
+      <circle cx='520' cy='60' r='28' fill='rgba(178,34,34,0.9)'/>
+    </svg>`;
+    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+  }
+
+  // Escape helper for inline SVG text
+  function escapeHtml(txt){ return txt.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;') }
+
+  // Render a single card
+  function renderCard(r) {
+    const el = document.createElement('article');
+    el.className = 'card';
+    el.setAttribute('role','listitem');
+    el.setAttribute('tabindex','0');
+    el.innerHTML = `
+      <div class="thumb" aria-hidden="true">
+        <img loading="lazy" alt="${r.name} thumbnail" src="${makeThumbSVG(r.name, r.id)}" />
+      </div>
+      <div>
+        <div class="meta">
+          <div>
+            <div class="title">${r.name}</div>
+            <div class="small">${r.origin} • ${r.totalTime} min • ${r.difficulty}</div>
+          </div>
+          <div class="tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        </div>
+        <p class="small" style="margin-top:8px">${r.description}</p>
+      </div>
+      <div class="card-footer">
+        <button class="cta open-recipe" data-id="${r.id}" aria-haspopup="dialog">View</button>
+        <div class="small">${r.servings} • ${r.prepTime} + ${r.cookTime} min</div>
+      </div>
+    `;
+    // Allow Enter to open
+    el.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter') el.querySelector('.open-recipe').click();
+    });
+    return el;
+  }
+
+  // Initial population
+  function populateGrid(list) {
+    grid.innerHTML = '';
+    if(!list.length){
+      const no = document.createElement('div');
+      no.className = 'small';
+      no.textContent = 'No recipes match your filters.';
+      grid.appendChild(no);
+      return;
+    }
+    list.forEach(r => grid.appendChild(renderCard(r)));
+  }
+
+  populateGrid(recipes);
+
+  /* -----------------------------
+     Search & filter logic
+     ----------------------------- */
+  function applyFilters(){
+    const q = searchInput.value.trim().toLowerCase();
+    const technique = techniqueSelect.value;
+    const difficulty = difficultySelect.value;
+    const tlimit = timeSelect.value ? Number(timeSelect.value) : null;
+    const tag = tagSelect.value;
+
+    const filtered = recipes.filter(r => {
+      if(technique && r.technique !== technique) return false;
+      if(difficulty && r.difficulty !== difficulty) return false;
+      if(tlimit && r.totalTime > tlimit) return false;
+      if(tag && !r.tags.includes(tag)) return false;
+      if(q){
+        const hay = (r.name + ' ' + r.description + ' ' + r.ingredients.join(' ') + ' ' + r.tags.join(' ')).toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    populateGrid(filtered);
+  }
+
+  [searchInput, techniqueSelect, difficultySelect, timeSelect, tagSelect].forEach(el=>{
+    el.addEventListener('input', () => { applyFilters(); });
+  });
+
+  // Browse button scrolls to grid
+  browseBtn.addEventListener('click', () => {
+    grid.scrollIntoView({behavior:'smooth'});
+    searchInput.focus();
+  });
+
+  /* -----------------------------
+     Modal: open, populate, focus trap
+     ----------------------------- */
+  const modalBackdrop = document.getElementById('modal-backdrop');
+  const modal = document.getElementById('modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalOrigin = document.getElementById('modal-origin');
+  const modalDesc = document.getElementById('modal-desc');
+  const modalIngredients = document.getElementById('modal-ingredients');
+  const modalSteps = document.getElementById('modal-steps');
+  const modalDetails = document.getElementById('modal-details');
+  const modalTips = document.getElementById('modal-tips');
+  const modalNutrition = document.getElementById('modal-nutrition');
+  const modalClose = document.getElementById('modal-close');
+
+  // Utilities for focus trap
+  let lastFocusedBeforeModal = null;
+  function openModalById(id) {
+    const r = recipes.find(x => x.id === id);
+    if(!r) return;
+    lastFocusedBeforeModal = document.activeElement;
+    modalTitle.textContent = r.name;
+    modalOrigin.textContent = r.origin;
+    modalDesc.textContent = r.description;
+
+    modalIngredients.innerHTML = r.ingredients.map(i => `<li>${escapeHtml(i)}</li>`).join('');
+    modalSteps.innerHTML = r.steps.map(s => `<li>${escapeHtml(s)}</li>`).join('');
+    modalDetails.innerHTML = `
+      <div>Prep: <strong>${r.prepTime}m</strong></div>
+      <div>Cook: <strong>${r.cookTime}m</strong></div>
+      <div>Total: <strong>${r.totalTime}m</strong></div>
+      <div>Serves: <strong>${r.servings || '—'}</strong></div>
+      <div>Difficulty: <strong>${r.difficulty}</strong></div>
+    `;
+    modalTips.innerHTML = (r.tips || []).map(t => `<li>${escapeHtml(t)}</li>`).join('') || '<li>No tips provided.</li>';
+    modalNutrition.innerHTML = r.nutrition ? `Estimated: ${r.nutrition.calories || '—'} kcal / serving` : '';
+
+    // show
+    modalBackdrop.style.display = 'flex';
+    modalBackdrop.setAttribute('aria-hidden','false');
+    // trap focus
+    modal.setAttribute('tabindex','-1');
+    modal.focus();
+    document.body.style.overflow = 'hidden';
+    // manage focus loop (simple)
+    modalBackdrop.addEventListener('keydown', backdropKeyHandler);
+    // setup close via clicking backdrop
+    modalBackdrop.addEventListener('click', backdropClickHandler);
+  }
+
+  function closeModal() {
+    modalBackdrop.style.display = 'none';
+    modalBackdrop.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    modalBackdrop.removeEventListener('keydown', backdropKeyHandler);
+    modalBackdrop.removeEventListener('click', backdropClickHandler);
+    if(lastFocusedBeforeModal) lastFocusedBeforeModal.focus();
+  }
+
+  function backdropClickHandler(e){
+    if(e.target === modalBackdrop) closeModal();
+  }
+
+  function backdropKeyHandler(e){
+    if(e.key === 'Escape') closeModal();
+    // basic focus trap: cycle tab within modal
+    if(e.key === 'Tab') {
+      const focusable = modal.querySelectorAll('a,button,input,select,textarea,[tabindex]:not([tabindex="-1"])');
+      if(focusable.length === 0) { e.preventDefault(); return; }
+      const first = focusable[0];
+      const last = focusable[focusable.length-1];
+      if(e.shiftKey && document.activeElement === first){ last.focus(); e.preventDefault(); }
+      else if(!e.shiftKey && document.activeElement === last){ first.focus(); e.preventDefault(); }
+    }
+  }
+
+  // Delegate open buttons
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.open-recipe');
+    if(btn){
+      openModalById(btn.dataset.id);
+    }
+  });
+
+  modalClose.addEventListener('click', closeModal);
+
+  /* -----------------------------
+     Keyboard: global shortcuts
+     ----------------------------- */
+  document.addEventListener('keydown', (e) => {
+    if(e.key === '/' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA'){
+      e.preventDefault();
+      searchInput.focus();
+      searchInput.select();
+    }
+  });
+
+  /* -----------------------------
+     Theme toggle & localStorage
+     ----------------------------- */
+  const themeToggle = document.getElementById('theme-toggle');
+  const root = document.documentElement;
+
+  function getStoredTheme(){
+    try{
+      return localStorage.getItem('theme-preference');
+    }catch(e){ return null; }
+  }
+  function storeTheme(v){
+    try{ localStorage.setItem('theme-preference', v); }catch(e){}
+  }
+  function applyTheme(t){
+    root.setAttribute('data-theme', t);
+    themeToggle.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+  }
+  // init
+  const stored = getStoredTheme();
+  if(stored) applyTheme(stored);
+  else {
+    // prefer system
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(prefersDark ? 'dark' : 'light');
+  }
+
+  themeToggle.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    storeTheme(next);
+  });
+
+  /* -----------------------------
+     Accessibility improvements
+     ----------------------------- */
+  // Make open buttons reachable by keyboard (already are). Ensure modal close with Esc handled in backdropKeyHandler.
+
+  // Live region announcements: when filters applied, announce counts
+  const liveAnnounce = document.createElement('div');
+  liveAnnounce.setAttribute('aria-live','polite');
+  liveAnnounce.className = 'visually-hidden';
+  document.body.appendChild(liveAnnounce);
+  function announceCount(){ liveAnnounce.textContent = grid.children.length + ' recipes visible'; }
+  // observe grid
+  const obs = new MutationObserver(announceCount);
+  obs.observe(grid, {childList:true});
+
+  /* -----------------------------
+     Initialize: attach event handlers for dynamically created buttons
+     ----------------------------- */
+  // After initial render, set up delegation already handled via document click
+
+  // Announce initial count
+  announceCount();
+
+  // Keyboard: close modal with Esc (global)
+  document.addEventListener('keydown', (e) => {
+    if(e.key === 'Escape' && modalBackdrop.style.display === 'flex') closeModal();
+  });
+
+  // Ensure no external network requests are made by not loading resources externally.
+})();
+</script>
+</body>
+</html>
